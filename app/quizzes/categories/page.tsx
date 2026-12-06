@@ -12,50 +12,50 @@ const quizCategories = [
   {
     id: "divine-attributes",
     name: "Divine Attributes",
-    description: "Test your knowledge of Allah's names and attributes",
+    description: "Explore 50 Quranic names and attributes of Allah across five sessions.",
     icon: <Heart className="h-6 w-6 text-red-500" />,
   },
   {
     id: "prophets",
     name: "Prophets",
-    description: "Learn about the 25 prophets mentioned in the Quran",
+    description: "Explore 50 Quran-based questions about the prophets across five sessions.",
     icon: <Users className="h-6 w-6 text-blue-500" />,
     featured: true,
   },
   {
     id: "afterlife",
     name: "Afterlife",
-    description: "Test your knowledge of Quranic terms related to the hereafter",
+    description: "Learn 50 Quranic terms and concepts about the Hereafter.",
     icon: <Sun className="h-6 w-6 text-orange-500" />,
   },
   {
     id: "ethics",
     name: "Ethics & Morality",
-    description: "Learn Quranic vocabulary related to character and behavior",
+    description: "Build your understanding of 50 Quranic words for character and conduct.",
     icon: <Leaf className="h-6 w-6 text-green-500" />,
   },
   {
     id: "worship",
     name: "Worship",
-    description: "Test your knowledge of terms related to Islamic worship",
+    description: "Learn 50 Arabic terms connected with worship and pilgrimage.",
     icon: <User className="h-6 w-6 text-purple-500" />,
   },
   {
     id: "creation",
     name: "Creation",
-    description: "Learn Quranic terms about the natural world and creation",
+    description: "Explore 50 Quranic words about the heavens, earth, weather and living things.",
     icon: <Moon className="h-6 w-6 text-indigo-500" />,
   },
   {
     id: "stories",
     name: "Quranic Stories",
-    description: "Test your knowledge of vocabulary used in Quranic narratives",
+    description: "Explore 50 words and story-related terms from Quranic narratives.",
     icon: <Book className="h-6 w-6 text-yellow-500" />,
   },
   {
     id: "revelation",
     name: "Revelation",
-    description: "Learn terms related to divine revelation and scripture",
+    description: "Learn 50 terms connected with revelation, scripture and recitation.",
     icon: <Scroll className="h-6 w-6 text-teal-500" />,
   },
 ]
@@ -126,7 +126,8 @@ export default function QuizCategoriesPage() {
               <CardContent className="pt-4">
                 <p className="text-gray-600 dark:text-gray-400">{category.description}</p>
               </CardContent>
-              <CardFooter>
+              <CardFooter className="flex-col items-stretch gap-2">
+                <p className="text-xs text-gray-500 dark:text-gray-400">50 questions · 5 sessions of 10</p>
                 <Link href={`/quizzes/categories/${category.id}`} className="w-full">
                   <Button className="w-full bg-emerald-600 hover:bg-emerald-700">Start Quiz</Button>
                 </Link>
