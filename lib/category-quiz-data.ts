@@ -90,7 +90,6 @@ export const categoryQuestionBanks: Record<string, CategoryQuestion[]> = {
     ["الْمَجِيد","Al-Majid","The Glorious"],
     ["الْبَاعِث","Al-Ba'ith","The Resurrector"],
     ["الشَّهِيد","Ash-Shahid","The Witness"],
-    ["الْحَقّ","Al-Haqq","The Truth; the Real"],
   ]),
   "afterlife": makeVocab("afterlife", [
     ["الْآخِرَة","Al-Akhirah","The Hereafter"],
@@ -143,7 +142,6 @@ export const categoryQuestionBanks: Record<string, CategoryQuestion[]> = {
     ["سُرُر","Surur","Couches; raised beds"],
     ["أَكْوَاب","Akwab","Cups; vessels"],
     ["ظِلّ","Zill","Shade"],
-    ["حُسْنَى","Husna","The finest reward; the best"],
   ]),
   "ethics": makeVocab("ethics", [
     ["صِدْق","Sidq","Truthfulness"],
@@ -196,7 +194,6 @@ export const categoryQuestionBanks: Record<string, CategoryQuestion[]> = {
     ["وَالِدَيْن","Walidayn","Parents; two parents"],
     ["قَرَابَة","Qarabah","Kinship; relationship"],
     ["سَلَام","Salam","Peace; greeting"],
-    ["حَقّ","Haqq","Right; truth"],
   ]),
   "worship": makeVocab("worship", [
     ["صَلَاة","Salah","Prayer"],
@@ -249,7 +246,6 @@ export const categoryQuestionBanks: Record<string, CategoryQuestion[]> = {
     ["حِلّ","Hill","Permissible state; outside consecration"],
     ["إِحْرَام","Ihram","Consecrated state for pilgrimage"],
     ["تَلْبِيَة","Talbiyah","Pilgrim's response of devotion"],
-    ["قِيَامُ اللَّيْل","Qiyam al-Layl","Night prayer"],
   ]),
   "creation": makeVocab("creation", [
     ["سَمَاء","Sama","Sky; heaven"],
@@ -354,7 +350,6 @@ export const categoryQuestionBanks: Record<string, CategoryQuestion[]> = {
     ["بَاب","Bab","Gate; door"],
     ["جِدَار","Jidar","Wall"],
     ["غُلَام","Ghulam","Boy; young servant"],
-    ["كَهْف","Kahf","Cave"],
   ]),
   "revelation": makeVocab("revelation", [
     ["وَحْي","Wahy","Revelation"],
