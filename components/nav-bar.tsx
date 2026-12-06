@@ -26,7 +26,6 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 import { FontSizeControls } from "./font-size-controls"
-import { AuthButtons } from "./auth/auth-buttons"
 import { cn } from "@/lib/utils"
 
 type NavCategory = {
