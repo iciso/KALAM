@@ -86,7 +86,7 @@ export default function CategoryQuizPage({ params }: { params: { category: strin
     }, 1000)
 
     return () => window.clearInterval(timer)
-  }, [currentQuestion, isAnswered, quizCompleted, questionStartTime, selectedOption])
+  }, [currentQuestion, isAnswered, quizCompleted, questionStartTime, selectedOption, displayOptions])
 
   const handleSubmit = () => {
     if (!currentQuestion || isAnswered) return
