@@ -90,7 +90,7 @@ export default function CategoryQuizPage({ params }: { params: { category: strin
 
   const handleSubmit = () => {
     if (!currentQuestion || isAnswered) return
-    const timeSpent = Math.min(MAX_TIME_PER_QUESTION, Math.max(0, MAX_TIME_PER_QUESTION - timeLeft))
+    const timeSpent = questionStartTime > 0 ? Math.min(MAX_TIME_PER_QUESTION, (Date.now() - questionStartTime) / 1000) : MAX_TIME_PER_QUESTION
     const correct = displayOptions.find((option) => option.id === selectedOption)?.text === currentQuestion.answer
     const earnedPoints = correct ? BASE_POINTS + Math.round((MAX_TIME_PER_QUESTION - timeSpent) * TIME_BONUS) : 0
 
