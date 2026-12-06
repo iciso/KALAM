@@ -4,7 +4,6 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { NavBar } from "@/components/nav-bar";
 import { FontSizeProvider } from "@/contexts/font-size-context";
-import { AuthProvider } from "@/contexts/auth-context";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -56,12 +55,10 @@ export default function RootLayout({
       {/* 3. You can safely remove the manual <head> and <link> block entirely */}
       <body className={`${inter.className} ${amiri.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <AuthProvider>
-            <FontSizeProvider>
-              <NavBar />
-              <div className="pt-16">{children}</div>
-            </FontSizeProvider>
-          </AuthProvider>
+          <FontSizeProvider>
+            <NavBar />
+            <div className="pt-16">{children}</div>
+          </FontSizeProvider>
         </ThemeProvider>
       </body>
     </html>
