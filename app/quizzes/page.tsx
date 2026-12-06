@@ -270,9 +270,23 @@ export default function QuizzesPage() {
   }
 
   const startGeneralQuiz = () => {
+  // Update the URL so the General Quiz can be shared directly
+  const url = new URL(window.location.href)
+  url.searchParams.set("mode", "general")
+  window.history.replaceState(null, "", url.toString())
+    
+  setShowQuizOptions(false)
+  startNewQuiz()
+}
+
+  // Automatically start the General Quiz when accessed through its direct URL
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search)
+
+  if (params.get("mode") === "general") {
     setShowQuizOptions(false)
-    startNewQuiz()
   }
+}, [])
 
   // Format time in minutes and seconds
   const formatTime = (seconds: number) => {
