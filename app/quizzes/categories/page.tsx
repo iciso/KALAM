@@ -12,7 +12,7 @@ const quizCategories = [
   {
     id: "divine-attributes",
     name: "Divine Attributes",
-    description: "Explore 50 Quranic names and attributes of Allah across five sessions.",
+    description: "Explore 50 Arabic names and attributes of Allah across five sessions.",
     icon: <Heart className="h-6 w-6 text-red-500" />,
   },
   {
