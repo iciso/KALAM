@@ -15,12 +15,12 @@ type VocabRow = [string, string, string, string?]
 const makeVocab = (category: string, rows: VocabRow[]): CategoryQuestion[] =>
   rows.slice(0, 50).map(([arabic, transliteration, meaning, note], index) => ({
     id: `${category}-${index + 1}`,
-    question: `What does the Quranic Arabic word “${arabic}” mean?`,
+    question: `What does the Arabic term “${arabic}” mean?`,
     arabic,
     transliteration,
     meaning,
     answer: meaning,
-    explanation: note || `“${arabic}” (${transliteration}) is used in Quranic Arabic with the meaning “${meaning}”. Context can add shades of meaning.`,
+    explanation: note || `“${arabic}” (${transliteration}) is used in Arabic with the meaning “${meaning}”. Context can add shades of meaning.`,
     difficulty: index < 17 ? "beginner" : index < 35 ? "intermediate" : "advanced",
     distractors: [],
   }))
