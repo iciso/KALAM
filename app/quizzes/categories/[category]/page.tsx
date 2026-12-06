@@ -66,7 +66,7 @@ export default function CategoryQuizPage({ params }: { params: { category: strin
   const currentQuestion = sessionQuestions[currentQuestionIndex]
   const sessionProgress = sessionQuestions.length ? ((currentQuestionIndex + 1) / sessionQuestions.length) * 100 : 0
   const overallProgress =
-    (((currentSession - 1) * QUESTIONS_PER_SESSION + currentQuestionIndex + (isAnswered ? 1 : 0)) /
+    (((currentSession - 1) * QUESTIONS_PER_SESSION + currentQuestionIndex + 1) /
       (QUESTIONS_PER_SESSION * TOTAL_SESSIONS)) *
     100
 
@@ -91,7 +91,7 @@ export default function CategoryQuizPage({ params }: { params: { category: strin
   const handleSubmit = () => {
     if (!currentQuestion || isAnswered) return
     const timeSpent = Math.min(MAX_TIME_PER_QUESTION, Math.max(0, MAX_TIME_PER_QUESTION - timeLeft))
-    const correct = selectedOption === currentQuestion.correctAnswer
+    const correct = displayOptions.find((option) => option.id === selectedOption)?.text === currentQuestion.answer
     const earnedPoints = correct ? BASE_POINTS + Math.round((MAX_TIME_PER_QUESTION - timeSpent) * TIME_BONUS) : 0
 
     if (correct) setSessionScore((previous) => previous + 1)
