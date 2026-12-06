@@ -13,7 +13,7 @@ export type CategoryQuestion = {
 type VocabRow = [string, string, string, string?]
 
 const makeVocab = (category: string, rows: VocabRow[]): CategoryQuestion[] =>
-  rows.map(([arabic, transliteration, meaning, note], index) => ({
+  rows.slice(0, 50).map(([arabic, transliteration, meaning, note], index) => ({
     id: `${category}-${index + 1}`,
     question: `What does the Quranic Arabic word “${arabic}” mean?`,
     arabic,
@@ -26,7 +26,7 @@ const makeVocab = (category: string, rows: VocabRow[]): CategoryQuestion[] =>
   }))
 
 const makeKnowledge = (rows: Array<[string, string, string, string, string, string]>): CategoryQuestion[] =>
-  rows.map(([question, answer, d1, d2, d3, explanation], index) => ({
+  rows.slice(0, 50).map(([question, answer, d1, d2, d3, explanation], index) => ({
     id: `prophets-${index + 1}`,
     question,
     arabic: "",
