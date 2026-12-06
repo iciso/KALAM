@@ -70,6 +70,19 @@ export default function CategoryQuizPage({ params }: { params: { category: strin
       (QUESTIONS_PER_SESSION * TOTAL_SESSIONS)) *
     100
 
+  const displayOptions = useMemo(
+    () =>
+      currentQuestion
+        ? shuffle([currentQuestion.answer, ...currentQuestion.distractors]).map((text, index) => ({
+            id: ["a", "b", "c", "d"][index],
+            text,
+          }))
+        : [],
+    [currentQuestion],
+  )
+
+  const correctOptionId = displayOptions.find((option) => option.text === currentQuestion?.answer)?.id
+
   useEffect(() => {
     if (!currentQuestion || isAnswered || quizCompleted) return
     if (questionStartTime === 0) setQuestionStartTime(Date.now())
@@ -160,24 +173,6 @@ export default function CategoryQuizPage({ params }: { params: { category: strin
     setQuestionStartTime(0)
     setShowExplanation(false)
   }
-
-  const options = currentQuestion
-    ? shuffle([
-        currentQuestion.answer,
-        ...currentQuestion.distractors,
-      ]).map((text, index) => ({
-        id: ["a", "b", "c", "d"][index],
-        text,
-      }))
-    : []
-  const [displayOptions, setDisplayOptions] = useState(options)
-
-  useEffect(() => {
-    setDisplayOptions(options)
-    // A new set of options is generated for each new question.
-  }, [currentQuestion])
-
-  const correctOptionId = displayOptions.find((option) => option.text === currentQuestion?.answer)?.id
 
   if (!questionBank.length) {
     return (
