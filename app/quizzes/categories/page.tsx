@@ -1,4 +1,4 @@
-"use client" 
+"use client"
 
 import { useState } from "react"
 import Link from "next/link"
@@ -6,56 +6,75 @@ import { ArrowLeft, Home, Search, User, Heart, Book, Sun, Moon, Leaf, Users, Scr
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { getCategoryQuestions } from "@/lib/category-quiz-data"
+
+const QUESTIONS_PER_SESSION = 10
+
+interface QuizCategoryItem {
+  id: string
+  name: string
+  description: (questionCount: number, sessionCount: number) => string
+  icon: React.ReactNode
+  featured?: boolean
+}
 
 // Define quiz categories
-const quizCategories = [
+const quizCategories: QuizCategoryItem[] = [
   {
     id: "divine-attributes",
     name: "Divine Attributes",
-    description: "Explore 50 Arabic names and attributes of Allah across five sessions.",
+    description: (questionCount, sessionCount) =>
+      `Explore ${questionCount} Arabic names and attributes of Allah across ${sessionCount} sessions.`,
     icon: <Heart className="h-6 w-6 text-red-500" />,
   },
   {
     id: "prophets",
     name: "Prophets",
-    description: "Explore 50 Quran-based questions about the prophets across five sessions.",
+    description: (questionCount, sessionCount) =>
+      `Explore ${questionCount} Quran-based questions about the prophets across ${sessionCount} sessions.`,
     icon: <Users className="h-6 w-6 text-blue-500" />,
     featured: true,
   },
   {
     id: "afterlife",
     name: "Afterlife",
-    description: "Learn 50 Quranic terms and concepts about the Hereafter.",
+    description: (questionCount) =>
+      `Learn ${questionCount} Quranic terms and concepts about the Hereafter.`,
     icon: <Sun className="h-6 w-6 text-orange-500" />,
   },
   {
     id: "ethics",
     name: "Ethics & Morality",
-    description: "Build your understanding of 50 Quranic words for character and conduct.",
+    description: (questionCount) =>
+      `Build your understanding of ${questionCount} Quranic words for character and conduct.`,
     icon: <Leaf className="h-6 w-6 text-green-500" />,
   },
   {
     id: "worship",
     name: "Worship",
-    description: "Learn 50 Arabic terms connected with worship and pilgrimage.",
+    description: (questionCount) =>
+      `Learn ${questionCount} Arabic terms connected with worship and pilgrimage.`,
     icon: <User className="h-6 w-6 text-purple-500" />,
   },
   {
     id: "creation",
     name: "Creation",
-    description: "Explore 50 Quranic words about the heavens, earth, weather and living things.",
+    description: (questionCount) =>
+      `Explore ${questionCount} Quranic words about the heavens, earth, weather and living things.`,
     icon: <Moon className="h-6 w-6 text-indigo-500" />,
   },
   {
     id: "stories",
     name: "Quranic Stories",
-    description: "Explore 50 words and story-related terms from Quranic narratives.",
+    description: (questionCount) =>
+      `Explore ${questionCount} words and story-related terms from Quranic narratives.`,
     icon: <Book className="h-6 w-6 text-yellow-500" />,
   },
   {
     id: "revelation",
     name: "Revelation",
-    description: "Learn 50 terms connected with revelation, scripture and recitation.",
+    description: (questionCount) =>
+      `Learn ${questionCount} terms connected with revelation, scripture and recitation.`,
     icon: <Scroll className="h-6 w-6 text-teal-500" />,
   },
 ]
@@ -63,11 +82,24 @@ const quizCategories = [
 export default function QuizCategoriesPage() {
   const [searchQuery, setSearchQuery] = useState("")
 
+  const enrichedCategories = quizCategories.map((category) => {
+    const questionCount = getCategoryQuestions(category.id).length
+    const sessionCount = Math.max(1, Math.ceil(questionCount / QUESTIONS_PER_SESSION))
+    const descriptionText = category.description(questionCount, sessionCount)
+
+    return {
+      ...category,
+      questionCount,
+      sessionCount,
+      descriptionText,
+    }
+  })
+
   // Filter categories based on search query
-  const filteredCategories = quizCategories.filter(
+  const filteredCategories = enrichedCategories.filter(
     (category) =>
       category.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      category.description.toLowerCase().includes(searchQuery.toLowerCase()),
+      category.descriptionText.toLowerCase().includes(searchQuery.toLowerCase()),
   )
 
   return (
@@ -107,33 +139,44 @@ export default function QuizCategoriesPage() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredCategories.map((category) => (
-            <Card
-              key={category.id}
-              className={`overflow-hidden ${category.featured ? "ring-2 ring-emerald-500 ring-offset-2" : ""}`}
-            >
-              <CardHeader className="bg-gray-100 dark:bg-gray-800">
-                <CardTitle className="flex items-center gap-2">
-                  {category.icon}
-                  <span>{category.name}</span>
-                  {category.featured && (
-                    <span className="ml-auto bg-emerald-100 text-emerald-800 text-xs font-medium px-2 py-1 rounded dark:bg-emerald-900 dark:text-emerald-200">
-                      New
-                    </span>
-                  )}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <p className="text-gray-600 dark:text-gray-400">{category.description}</p>
-              </CardContent>
-              <CardFooter className="flex-col items-stretch gap-2">
-                <p className="text-xs text-gray-500 dark:text-gray-400">50 questions · 5 sessions of 10</p>
-                <Link href={`/quizzes/categories/${category.id}`} className="w-full">
-                  <Button className="w-full bg-emerald-600 hover:bg-emerald-700">Start Quiz</Button>
-                </Link>
-              </CardFooter>
-            </Card>
-          ))}
+          {filteredCategories.map((category) => {
+            const fullSessions = Math.floor(category.questionCount / QUESTIONS_PER_SESSION)
+            const remainder = category.questionCount % QUESTIONS_PER_SESSION
+            const sessionBreakdown =
+              remainder > 0
+                ? `${fullSessions} sessions of ${QUESTIONS_PER_SESSION} + 1 of ${remainder}`
+                : `${category.sessionCount} sessions of ${QUESTIONS_PER_SESSION}`
+
+            return (
+              <Card
+                key={category.id}
+                className={`overflow-hidden ${category.featured ? "ring-2 ring-emerald-500 ring-offset-2" : ""}`}
+              >
+                <CardHeader className="bg-gray-100 dark:bg-gray-800">
+                  <CardTitle className="flex items-center gap-2">
+                    {category.icon}
+                    <span>{category.name}</span>
+                    {category.featured && (
+                      <span className="ml-auto bg-emerald-100 text-emerald-800 text-xs font-medium px-2 py-1 rounded dark:bg-emerald-900 dark:text-emerald-200">
+                        New
+                      </span>
+                    )}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <p className="text-gray-600 dark:text-gray-400">{category.descriptionText}</p>
+                </CardContent>
+                <CardFooter className="flex-col items-stretch gap-2">
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    {category.questionCount} questions · {sessionBreakdown}
+                  </p>
+                  <Link href={`/quizzes/categories/${category.id}`} className="w-full">
+                    <Button className="w-full bg-emerald-600 hover:bg-emerald-700">Start Quiz</Button>
+                  </Link>
+                </CardFooter>
+              </Card>
+            )
+          })}
         </div>
 
         {filteredCategories.length === 0 && (
